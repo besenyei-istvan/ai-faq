@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/lib/server/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ArticleStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+/// Admin users of the administration site.
+model User {
+  id           Int       @id @default(autoincrement())
+  email        String    @unique // normalise to lowercase in code
+  passwordHash String // argon2id
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  sessions     Session[]
+  articles     Article[]
+
+  @@map("users")
+}
+
+model Session {
+  id        String   @id // sha256 of the cookie token
+  userId    Int
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+/// FAQ articles the chatbot searches for answers.
+/// Full-text search (tsvector column + GIN index) is added in a raw SQL migration.
+model Article {
+  id        Int           @id @default(autoincrement())
+  title     String        @db.VarChar(255)
+  slug      String        @unique
+  content   String        @db.Text
+  status    ArticleStatus @default(DRAFT)
+  category  String?
+  tags      String[]
+  authorId  Int?
+  author    User?         @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  /// Generated column maintained by Postgres (see article_fts migration). Never write to it.
+  search Unsupported("tsvector")?
+
+  @@index([status])
+  @@index([category])
+  @@index([search], type: Gin, map: "articles_search_idx")
+  @@map("articles")
+}
