@@ -62,7 +62,9 @@ npm run check     # svelte-check / type-check
 - Admin: http://localhost:5173/admin (article table + "Add Article" popup; requires logging in at `/admin/login`). The table becomes stacked cards below 950px width. The header button on the public page reads "Administration" when you are logged in.
 
 Fonts (Inter, EB Garamond) are self-hosted through `@fontsource`, so there are no external requests. For performance checks (Lighthouse), use `npm run build && npm run preview`, not the dev server.
+
 Admin username: adminAI@AIChatBot.com
+
 Admin password: A1ChB!FqA:26d3V
 
 ## Database tools
