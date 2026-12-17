@@ -60,6 +60,8 @@ npm run check     # svelte-check / type-check
 
 - Public site with the FAQ chatbot: http://localhost:5173/ (answers in Hungarian or English, only from `PUBLISHED` articles). The conversation is kept in the browser tab (`sessionStorage`) until the tab is closed; each question is still answered on its own.
 - Admin: http://localhost:5173/admin (article table + "Add Article" popup; requires logging in at `/admin/login`). The table becomes stacked cards below 950px width. The header button on the public page reads "Administration" when you are logged in.
+Admin username: adminAI@AIChatBot.com
+Admin password: A1ChB!FqA:26d3V
 
 Fonts (Inter, EB Garamond) are self-hosted through `@fontsource`, so there are no external requests. For performance checks (Lighthouse), use `npm run build && npm run preview`, not the dev server.
 
